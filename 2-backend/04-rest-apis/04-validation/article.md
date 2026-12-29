@@ -68,16 +68,17 @@ If any rule fails, the method is **not called**. Spring responds with 400 Bad Re
 
 ## Validating parameters
 
-To validate path variables and query parameters, annotate the controller class with `@Validated`, then add constraints to parameters:
+To validate path variables and query parameters, add constraints directly to the parameters:
 
 ```java
 @RestController
-@Validated
 public class BookmarkController {
     @GetMapping
     public List<BookmarkResponse> list(@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) { ... }
 }
 ```
+
+Since Spring Framework 6.1, Spring MVC checks these constraints by itself and answers 400 Bad Request when one fails (the exception is `HandlerMethodValidationException`). Older code puts `@Validated` on the controller class for this. Don't add it in new code: it switches to a different mechanism that throws `ConstraintViolationException`, which becomes a 500 unless you handle it yourself.
 
 ## Validation vs business rules
 
@@ -97,5 +98,5 @@ Validation on DTOs protects the API boundary. The database should still have its
 
 - Add `spring-boot-starter-validation` and annotate DTO fields with constraints like `@NotBlank` and `@Size`.
 - Put `@Valid` on `@RequestBody` parameters; invalid requests get 400 before your code runs.
-- Use `@Validated` on the controller to validate path and query parameters.
+- Put constraints directly on `@PathVariable` and `@RequestParam` parameters to validate them too.
 - Keep business rules in services, and back everything with database constraints.

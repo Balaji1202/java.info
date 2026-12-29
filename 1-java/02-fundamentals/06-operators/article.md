@@ -1,4 +1,4 @@
-# Basic operators, maths
+# Basic operators, math
 
 An **operator** takes one or more values and produces a result. You already know most of them from school.
 
@@ -23,7 +23,7 @@ int hours = 135 / 60;            // 2
 
 ### Precedence
 
-Multiplication and division happen before addition and subtraction, just like in maths:
+Multiplication, division and remainder (`*`, `/`, `%`) happen before addition and subtraction, just like in math:
 
 ```java
 int result = 2 + 3 * 4;      // 14, not 20

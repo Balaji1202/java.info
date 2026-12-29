@@ -93,6 +93,8 @@ try (InputStream in = getClass().getResourceAsStream("/templates/welcome.txt")) 
 }
 ```
 
+`getResourceAsStream` returns `null` if there's no such resource, so a typo in the name shows up as a `NullPointerException`.
+
 In Spring, inject a `Resource`: `@Value("classpath:templates/welcome.txt") Resource template`.
 
 ## Summary

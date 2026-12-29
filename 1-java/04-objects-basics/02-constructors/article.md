@@ -65,7 +65,7 @@ public class BankAccount {
 }
 ```
 
-`this(...)` calls another constructor of the same class. It avoids repeating the setup logic, and it must be the first statement in the constructor.
+`this(...)` calls another constructor of the same class. It avoids repeating the setup logic. Up to Java 24 it had to be the very first statement in the constructor. Since Java 25 you may put statements before it, for example to check an argument, as long as they don't use the object being created.
 
 ```java
 new BankAccount("Asha", 500);   // balance 500

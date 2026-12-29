@@ -29,7 +29,7 @@ The first run includes class loading and interpretation. For serious measurement
 
 Startup time matters for serverless functions and quickly scaling containers. Options include:
 
-- **Class Data Sharing (CDS)** and **ahead-of-time caches**: the JVM saves loaded and linked classes (and, in newer versions, profiling information) from a training run, and reuses them on later starts. Recent Java versions have been improving this steadily as part of Project Leyden.
+- **Class Data Sharing (CDS)** and **ahead-of-time (AOT) caches**: the JVM saves loaded and linked classes from a training run, and reuses them on later starts. The AOT cache arrived in Java 24 as part of Project Leyden; Java 25 made it easier to create (`java -XX:AOTCacheOutput=app.aot ...`) and also stores method profiles in it, so the JIT warms up sooner.
 - **GraalVM Native Image** compiles the whole application ahead of time into a native executable. It starts in milliseconds and uses less memory, but builds take longer and some dynamic features (like reflection) need extra configuration. Spring Boot supports it.
 
 ## Performance advice for beginners

@@ -60,7 +60,7 @@ Using unchecked exceptions for business errors, as recommended earlier, avoids t
 ```java
 @Service
 public class ReportService {
-    public void generateAll() {
+    public void generateAll(List<Long> ids) {
         for (long id : ids) {
             generate(id);        // NOT transactional: this is a direct call on "this"
         }
@@ -71,7 +71,7 @@ public class ReportService {
 }
 ```
 
-Fix it by putting the transactional method in another bean, or by making the outer method transactional. The same applies to other annotation-driven features like `@Async` and `@Cacheable`. Also, `@Transactional` only works on public methods called from other beans.
+Fix it by putting the transactional method in another bean, or by making the outer method transactional. The same applies to other annotation-driven features like `@Async` and `@Cacheable`. Also, `@Transactional` is ignored on `private` methods, because the proxy can't override them. Make transactional methods `public` and call them from other beans.
 
 ## Keep transactions short
 

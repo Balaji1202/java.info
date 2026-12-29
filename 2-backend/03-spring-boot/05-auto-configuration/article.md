@@ -40,7 +40,7 @@ Three common conditions:
 This explains a lot of Spring Boot behavior:
 
 - Add `spring-boot-starter-data-jpa` → JPA classes appear → Boot configures Hibernate and an `EntityManager`.
-- Add a Postgres driver and set `spring.datasource.url` → Boot builds a connection pool.
+- Add a JDBC or JPA starter plus a Postgres driver, and set `spring.datasource.url` → Boot builds a connection pool.
 - Add `spring-boot-starter-flyway` → Boot runs your migrations at startup.
 - Add `spring-boot-starter-security` → every endpoint suddenly requires a login.
 

@@ -16,7 +16,7 @@ try (ExecutorService pool = Executors.newFixedThreadPool(4)) {
 ```
 
 - `newFixedThreadPool(4)` creates an executor with four worker threads. Ten tasks are queued and the four threads work through them.
-- `ExecutorService` is `AutoCloseable` (Java 19+), so try-with-resources shuts it down and waits for running tasks. In older code you'll see `shutdown()` and `awaitTermination(...)` instead.
+- `ExecutorService` is `AutoCloseable` (Java 19+), so try-with-resources shuts it down and waits for all submitted tasks, including queued ones, to finish. In older code you'll see `shutdown()` and `awaitTermination(...)` instead.
 
 ## Getting results: Callable and Future
 

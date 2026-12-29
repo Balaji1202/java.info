@@ -205,7 +205,7 @@ Successfully applied 1 migration to schema "public"
 Started BookmarksApplication in 3.2 seconds
 ```
 
-Visit `http://localhost:8080/actuator/health`. Spring Security is on and we haven't configured it yet, so you'll get a 401 for now. That's expected, and we'll configure it in [Users and security](info:project-users).
+Visit `http://localhost:8080/actuator/health`. Spring Security is on and we haven't configured it yet, so the browser shows Spring Security's login page (and `curl` gets a 401). That's expected, and we'll configure it in [Users and security](info:project-users).
 
 Commit your work:
 

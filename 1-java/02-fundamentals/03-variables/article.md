@@ -65,6 +65,7 @@ Variable names:
 
 - may contain letters, digits, `_` and `$`,
 - must not start with a digit,
+- must not be a single `_` on its own,
 - must not be a keyword like `class` or `int`,
 - are case-sensitive: `count` and `Count` are different.
 

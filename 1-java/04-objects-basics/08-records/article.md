@@ -36,6 +36,8 @@ Point moved = new Point(a.x() + 1, a.y());
 
 Immutable objects are simpler to reason about: they can be shared freely without anyone changing them unexpectedly. See [Immutability](info:immutability).
 
+The immutability is shallow, though. If a component is a mutable object, such as an `ArrayList`, the record can't point to a different list, but the list itself can still be changed.
+
 ## Validation: the compact constructor
 
 To check values when a record is created, write a **compact constructor**: no parameter list, and no assignments needed. Java assigns the fields after your code runs.

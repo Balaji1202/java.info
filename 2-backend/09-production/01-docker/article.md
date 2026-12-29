@@ -47,7 +47,7 @@ Why it's written this way:
 - **Two stages**: the final image contains a JRE and your JAR, not Maven, sources or build caches. It's smaller and has less to attack.
 - **Dependencies first**: copying `pom.xml` and downloading dependencies before copying `src` lets Docker cache that slow step. Changing code doesn't re-download libraries.
 - **Non-root user**: if the app is compromised, the attacker doesn't get root inside the container.
-- **`MaxRAMPercentage`**: the JVM sizes its heap from the container's memory limit.
+- **`MaxRAMPercentage`**: the JVM sizes its heap from the container's memory limit, but by default uses only 25% of it. 75% gives the heap most of the memory while leaving room for the JVM's other needs.
 
 Build and run:
 

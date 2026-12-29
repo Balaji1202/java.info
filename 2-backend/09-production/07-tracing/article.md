@@ -50,7 +50,7 @@ In production, `sampling.probability` is usually lower (say `0.1`), recording on
 With tracing enabled, Spring Boot adds the trace and span IDs to every log line:
 
 ```
-INFO [bookmarks,6f9c2a1b8e4d3c7a,1a2b3c4d5e6f7a8b] c.e.b.BookmarkService : Creating bookmark
+INFO 4321 --- [bookmarks] [nio-8080-exec-1] [6f9c2a1b8e4d3c7a9b0c1d2e3f4a5b6c-1a2b3c4d5e6f7a8b] c.e.b.BookmarkService : Creating bookmark
 ```
 
 When a trace shows a slow or failed span, you search the logs for that trace ID and see exactly what each service logged for that one request. With [structured JSON logs](info:logging), these IDs become fields your log system can filter on.
@@ -64,7 +64,7 @@ To see the time spent in your own code, wrap it in an **observation**:
 public ImportResult importCsv(InputStream in) { ... }
 ```
 
-Each `@Observed` method produces both a span and a timing metric. (It needs the `spring-boot-starter-aspectj` starter, since it's an annotation-based aspect.)
+Each `@Observed` method produces both a span and a timing metric. It's an annotation-based aspect, so it needs the `spring-boot-starter-aspectj` starter, and it must be switched on with `management.observations.annotations.enabled=true`.
 
 ## Observability in practice
 

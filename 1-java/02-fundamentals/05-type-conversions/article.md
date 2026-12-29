@@ -4,7 +4,7 @@ Sometimes you have a value of one type and need it as another: a whole number as
 
 ## Widening: automatic and safe
 
-Java converts automatically when there's no risk of losing information, from a "smaller" type to a "bigger" one:
+Java converts automatically from a "smaller" type to a "bigger" one, where the value always fits:
 
 ```java
 int count = 42;
@@ -12,7 +12,7 @@ long bigCount = count;     // int → long, automatic
 double asDecimal = count;  // int → double, automatic: 42.0
 ```
 
-The order is `byte → short → int → long → float → double`. Going right is always allowed.
+The order is `byte → short → int → long → float → double`. Going right is always allowed. (One small catch: a very large `int` or `long` turned into a `float` or `double` stays roughly right but may lose its last few digits, because those types store only about 7 or 15 significant digits.)
 
 ## Narrowing: you must ask for it (casting)
 

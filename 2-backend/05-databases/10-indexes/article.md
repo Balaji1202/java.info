@@ -82,7 +82,7 @@ Some conditions prevent index use:
 - **Select only what you need.** Use [DTO projections](info:custom-queries) for lists instead of loading whole entities and their relationships.
 - **Avoid N+1 queries.** One query with a join beats a hundred small ones. See [Lazy loading and the N+1 problem](info:lazy-loading).
 - **Paginate.** Never return unbounded results. See [Pagination, filtering and sorting](info:pagination).
-- **Batch writes.** Inserting thousands of rows one by one is slow; enable JDBC batching (`spring.jpa.properties.hibernate.jdbc.batch_size=50`) or use `JdbcClient` for bulk work.
+- **Batch writes.** Inserting thousands of rows one by one is slow; enable JDBC batching (`spring.jpa.properties.hibernate.jdbc.batch_size=50`) or use `JdbcClient` for bulk work. Hibernate can't batch inserts for entities with `IDENTITY` IDs, because it needs each generated ID right away; `SEQUENCE` IDs batch well.
 - **Keep transactions short** so rows and connections aren't held for long. See [Transactions](info:transactions).
 
 ## Summary

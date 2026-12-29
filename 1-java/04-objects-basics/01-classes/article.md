@@ -72,13 +72,17 @@ Relying on defaults is fragile. It's better to require important values when the
 
 ## Where does the class go?
 
-Each public class goes in its own file named after it: `BankAccount.java`. Your `Main` class in `Main.java` can then use it, as long as both are in the same folder (more precisely, the same package; see [Packages and imports](info:packages)).
+Each public class goes in its own file named after it: `BankAccount.java`. Put `BankAccount.java` next to `Main.java`, and `Main` can use `BankAccount` directly.
+
+That works because neither file starts with a `package` line, so both classes are in the same (unnamed) package. In bigger projects, every file starts with a `package` declaration, and classes in the same package can use each other without any extra code. Classes in other packages need an `import`. See [Packages and imports](info:packages).
 
 ## You've already used objects
 
 `String` is a class, and every piece of text is a `String` object:
 
 ```java
+import java.util.Scanner;    // Scanner lives in the java.util package
+
 String name = "Asha";        // a String object
 int len = name.length();     // calling a method on it
 Scanner in = new Scanner(System.in);   // creating an object with new
@@ -92,7 +96,7 @@ Grouping data with the code that works on it has big advantages:
 
 - **It models the problem.** A shop program has `Product`, `Cart` and `Order` classes, which mirror how people think about a shop.
 - **It keeps related things together.** Everything about accounts is in `BankAccount`.
-- **It protects data.** As you'll see in [Access modifiers and encapsulation](info:encapsulation), a class can control how its fields are changed, so a balance can never accidentally become negative.
+- **It protects data.** As you'll see in [Access modifiers and encapsulation](info:encapsulation), a class can control how its fields are changed. For example, `BankAccount` can refuse a withdrawal that's larger than the balance. Our simple version above doesn't do that yet: any code can still write `account.balance = -500;`.
 
 ## Summary
 

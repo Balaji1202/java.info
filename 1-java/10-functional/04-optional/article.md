@@ -68,6 +68,8 @@ If any step finds nothing, the result is empty and the following steps are skipp
 ```java
 // Don't: get() without checking, which throws NoSuchElementException if empty
 User u = result.get();
+// If a missing value really is a bug, say so: orElseThrow() (Java 10+) does the same, with a clearer name
+User sure = result.orElseThrow();
 
 // Don't: isPresent() + get() — it's just a null check with extra steps
 if (result.isPresent()) {

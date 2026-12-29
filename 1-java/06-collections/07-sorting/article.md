@@ -19,7 +19,7 @@ public record Version(int major, int minor) implements Comparable<Version> {
 
 List<Version> versions = new ArrayList<>(List.of(
         new Version(2, 1), new Version(1, 9), new Version(2, 0)));
-Collections.sort(versions);   // [1.9, 2.0, 2.1]
+Collections.sort(versions);   // order: 1.9, 2.0, 2.1
 ```
 
 `compareTo` returns:
@@ -48,7 +48,7 @@ people.sort(Comparator.comparing(Person::name));
 // [Asha, Meera, Ravi]
 
 people.sort(Comparator.comparingInt(Person::age));
-// [Asha 28, Ravi 31, Meera 31]
+// [Asha 28, Meera 31, Ravi 31]
 ```
 
 `Person::name` is a method reference meaning "call `name()` on each person". You'll learn about them in [Method references](info:method-references); for now, read `Comparator.comparing(Person::name)` as "compare people by their name".
@@ -66,6 +66,8 @@ people.sort(Comparator.comparingInt(Person::age)
 ```
 
 ### Handling null
+
+If a field can be `null`, say a `nickname` that not everyone has, tell the comparator where to put the `null`s:
 
 ```java
 Comparator.comparing(Person::nickname, Comparator.nullsLast(Comparator.naturalOrder()))

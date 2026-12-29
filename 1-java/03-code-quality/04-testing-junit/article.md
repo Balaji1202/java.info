@@ -9,6 +9,9 @@ Suppose we have a method:
 ```java
 public class Prices {
     public static double applyDiscount(double price, double percent) {
+        if (percent < 0 || percent > 100) {
+            throw new IllegalArgumentException("percent must be 0 to 100");
+        }
         return price * (100 - percent) / 100;
     }
 }
@@ -43,7 +46,7 @@ Run the tests with the ▶ button next to the class or method. Green means pass,
 
 ## Setting up JUnit
 
-JUnit is a library, not part of the JDK, so it needs to be added to your project. In IntelliJ's simple projects, write `@Test`, press Alt+Enter on the red text and choose **Add JUnit 5 to classpath**. That's fine for experiments.
+JUnit is a library, not part of the JDK, so it needs to be added to your project. In IntelliJ's simple projects, write `@Test`, press Alt+Enter on the red text and choose the option to add JUnit to the classpath. That's fine for experiments.
 
 In real projects, libraries are managed by a build tool. With Maven or Gradle, tests live in `src/test/java`, and the dependency looks like this (Maven):
 
@@ -55,7 +58,7 @@ In real projects, libraries are managed by a build tool. With Maven or Gradle, t
 </dependency>
 ```
 
-We'll cover this properly in [Dependencies and scopes](info:dependencies). Spring Boot projects include JUnit automatically.
+There's no `<version>` here because Spring Boot manages it for you. In a plain Maven project, add a `<version>` line with the current JUnit release. We'll cover this properly in [Dependencies and scopes](info:dependencies). Spring Boot projects include JUnit automatically.
 
 ## Useful assertions
 

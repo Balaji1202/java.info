@@ -9,7 +9,7 @@ static long fib(int n) {
 }
 ```
 
-It's slow because it recomputes the same values again and again. `fib(45)` calls `fib(44)` and `fib(43)`, but `fib(44)` also calls `fib(43)`, and so on. The number of calls roughly doubles with each step of `n`: over a billion calls for `fib(45)`.
+It's slow because it recomputes the same values again and again. `fib(45)` calls `fib(44)` and `fib(43)`, but `fib(44)` also calls `fib(43)`, and so on. The number of calls grows about 1.6 times with each step of `n`: more than three billion calls for `fib(45)`.
 
 A loop computes each number once:
 

@@ -26,6 +26,8 @@ public class PageTitleFetcher {
                     return title.length() > 200 ? title.substring(0, 200) : title;
                 }
             }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();   // keep the interrupt for the caller
         } catch (Exception e) {
             log.info("Could not fetch title for {}: {}", url, e.toString());
         }

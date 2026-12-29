@@ -14,3 +14,14 @@ public class Tip {
     }
 }
 ```
+
+A sample run:
+
+```
+Bill amount: 1250
+Tip %: 15
+Tip: 187.50
+Total: 1437.50
+```
+
+Reading whole lines with `nextLine()` and parsing them avoids the `nextInt`/`nextLine` trap from the article. `%.2f` rounds to two decimal places.

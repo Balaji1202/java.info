@@ -11,7 +11,7 @@ Adding a library to a Maven project means adding a `<dependency>` to `pom.xml`. 
 <dependency>
     <groupId>org.apache.commons</groupId>
     <artifactId>commons-lang3</artifactId>
-    <version>3.17.0</version>
+    <version>3.18.0</version>
 </dependency>
 ```
 
@@ -32,7 +32,7 @@ A dependency's `<scope>` decides when it's on the classpath:
 | `compile` (default) | ✓ | ✓ | ✓ | Spring, Jackson |
 | `runtime` | | ✓ | ✓ | database drivers: your code doesn't reference them directly |
 | `test` | | ✓ (tests only) | | JUnit, Mockito, Testcontainers |
-| `provided` | ✓ | ✓ | | APIs supplied by the environment at run time, like Lombok's annotations |
+| `provided` | ✓ | ✓ | | APIs supplied by the environment at run time, like the Servlet API in a server such as Tomcat; also used for compile-only tools like Lombok |
 
 Using `test` scope keeps test libraries out of your production JAR. Using `runtime` for drivers stops you from accidentally coding against driver-specific classes.
 
@@ -43,7 +43,7 @@ If your project uses library A, and A uses library C version 1.0, you get C too.
 Picking the wrong one can cause `NoSuchMethodError` or `ClassNotFoundException` at run time. To investigate:
 
 ```bash
-mvn dependency:tree -Dincludes=com.fasterxml.jackson.core
+mvn dependency:tree -Dincludes=tools.jackson.core
 ```
 
 To fix it, declare the version you need, or exclude the unwanted one:

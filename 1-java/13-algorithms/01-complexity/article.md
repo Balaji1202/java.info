@@ -49,7 +49,7 @@ Big-O describes how the work grows with the input size `n`, ignoring constant fa
 
 | Notation | Name | Example | n = 1,000,000 |
 |---|---|---|---|
-| O(1) | constant | `list.get(i)`, `map.get(key)` | 1 step |
+| O(1) | constant | `list.get(i)`, `map.get(key)` (on average) | 1 step |
 | O(log n) | logarithmic | binary search in a sorted list | ~20 steps |
 | O(n) | linear | loop over a list once | 1,000,000 |
 | O(n log n) | linearithmic | good sorting algorithms | ~20,000,000 |

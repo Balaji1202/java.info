@@ -17,7 +17,7 @@ You can put several statements on one line, but it's harder to read, so don't:
 System.out.println("One"); System.out.println("Two"); // works, but avoid
 ```
 
-Java does **not** insert semicolons for you. Forgetting one is the most common beginner error, and the compiler will point to the line just after the missing semicolon.
+Java does **not** insert semicolons for you. Forgetting one is the most common beginner error. The compiler reports `';' expected` and points to the spot right after the last word on that line.
 
 ## Blocks
 
@@ -69,7 +69,7 @@ A handy trick: to temporarily disable a line of code, comment it out. In Intelli
 
 ## Keywords
 
-Some words are reserved by the language and can't be used as names: `class`, `public`, `static`, `void`, `int`, `if`, `else`, `for`, `while`, `return`, `new`, `true`, `false`, `null` and around fifty others. Your IDE colors them differently so they're easy to spot.
+Some words are reserved by the language and can't be used as names: `class`, `public`, `static`, `void`, `int`, `if`, `else`, `for`, `while`, `return`, `new`, `true`, `false`, `null` and several dozen others. Your IDE colors them differently so they're easy to spot.
 
 ## Summary
 

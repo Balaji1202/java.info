@@ -28,7 +28,7 @@ Map<String, Double> salaryByName = staff.stream()
         .collect(toMap(Employee::name, Employee::salary));
 ```
 
-`toMap` throws an `IllegalStateException` if two items produce the same key. Pass a third argument to say how to merge duplicates:
+`toMap` throws an `IllegalStateException` if two items produce the same key (here, `toMap(Employee::dept, Employee::name)` would fail with `Duplicate key Engineering`). Pass a third argument to say how to merge duplicates:
 
 ```java
 Map<String, Double> maxSalaryByDept = staff.stream()
@@ -37,12 +37,12 @@ Map<String, Double> maxSalaryByDept = staff.stream()
 
 ## Grouping
 
-`groupingBy` is one of the most useful collectors. It groups items by a key into a `Map`:
+`groupingBy` is one of the most useful collectors. It groups items by a key into a `Map`. (In the output comments below, "Asha's record" stands for the full `Employee[name=Asha, ...]` text that would be printed.)
 
 ```java
 Map<String, List<Employee>> byDept = staff.stream()
         .collect(groupingBy(Employee::dept));
-// {Engineering=[Asha, Ravi], Sales=[Meera, Kiran]}
+// {Engineering=[Asha's record, Ravi's record], Sales=[Meera's record, Kiran's record]}
 ```
 
 A second argument says what to do with each group:
@@ -62,7 +62,10 @@ Map<String, List<String>> namesByDept = staff.stream()
 
 Map<String, Optional<Employee>> topByDept = staff.stream()
         .collect(groupingBy(Employee::dept, maxBy(Comparator.comparingDouble(Employee::salary))));
+// {Engineering=Optional[Asha's record], Sales=Optional[Kiran's record]}
 ```
+
+The order of keys in these maps isn't guaranteed: `groupingBy` returns a `HashMap`.
 
 To keep the groups sorted by key, ask for a `TreeMap`:
 
@@ -78,7 +81,7 @@ Map<String, Long> sorted = staff.stream()
 ```java
 Map<Boolean, List<Employee>> highEarners = staff.stream()
         .collect(partitioningBy(e -> e.salary() > 90_000));
-// {false=[Meera, Kiran], true=[Asha, Ravi]}
+// {false=[Meera's record, Kiran's record], true=[Asha's record, Ravi's record]}
 ```
 
 ## Statistics
@@ -90,8 +93,8 @@ DoubleSummaryStatistics stats = staff.stream()
 stats.getMin();      // 70000.0
 stats.getMax();      // 120000.0
 stats.getAverage();  // 91750.0
-stats.getSum();
-stats.getCount();
+stats.getSum();      // 367000.0
+stats.getCount();    // 4
 ```
 
 ## toList() vs collect(Collectors.toList())

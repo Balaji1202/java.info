@@ -45,7 +45,7 @@ A pipeline has three parts:
 Important properties:
 
 - **Streams don't change the source.** `filter` doesn't remove anything from `orders`; it produces a new sequence.
-- **Streams are lazy.** Nothing happens until the terminal operation runs. Then items flow through all the steps one at a time.
+- **Streams are lazy.** Nothing happens until the terminal operation runs. Then items flow through the steps one at a time. (A few steps, such as `sorted`, have to see every item before passing any on.)
 - **A stream can be used only once.** After the terminal operation, create a new stream if you need another pass.
 
 ## Common terminal operations

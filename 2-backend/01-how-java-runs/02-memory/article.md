@@ -84,7 +84,7 @@ If the heap fills up with objects that are still reachable, the JVM throws `OutO
 
 ## Garbage collectors
 
-The JVM ships with several collectors, tuned for different goals. **G1** is the default and a good balance for most applications. **ZGC** keeps pauses extremely short, even with very large heaps, which suits latency-sensitive services. You choose with a flag such as `-XX:+UseZGC`, but the default is fine until measurements say otherwise.
+The JVM ships with several collectors, tuned for different goals. **G1** is the default and a good balance for most applications. **ZGC** keeps pauses extremely short, even with very large heaps, which suits latency-sensitive services (since Java 23 it always runs in its generational mode). You choose with a flag such as `-XX:+UseZGC`, but the default is fine until measurements say otherwise.
 
 ## Summary
 

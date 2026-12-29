@@ -21,6 +21,8 @@ String json = mapper.writeValueAsString(new Book("Effective Java", 2018, List.of
 Book book = mapper.readValue(json, Book.class);
 ```
 
+If the JSON doesn't fit the class, these methods throw a `JacksonException`. In Jackson 3 it's unchecked; in Jackson 2 the methods throw the checked `JsonProcessingException` (or `IOException`), so older code wraps them in `try`/`catch`.
+
 In Spring, don't create your own mapper: inject the one Boot configured, so your settings apply everywhere (`JsonMapper` in Boot 4, `ObjectMapper` in Boot 3).
 
 Jackson maps JSON fields to record components or to getters and setters by name.
@@ -79,7 +81,9 @@ spring.jackson.default-property-inclusion=non_null
 
 ## Unknown fields
 
-By default, reading JSON that has fields your class doesn't know about may fail (`UnrecognizedPropertyException`). For data from other services, which may add fields at any time, tolerate unknown fields with `@JsonIgnoreProperties(ignoreUnknown = true)`, or the corresponding mapper setting. Spring Boot's mapper already ignores unknown properties.
+Data from other services may gain new fields at any time, so your code should tolerate fields it doesn't know about. Jackson 3 ignores unknown fields by default, and so does the mapper Spring Boot configures. A plain Jackson 2 `ObjectMapper` fails instead (`UnrecognizedPropertyException`); there, add `@JsonIgnoreProperties(ignoreUnknown = true)` or turn off `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES`.
+
+Missing fields are the opposite case. They become `null`, except that Jackson 3 refuses to put `null` into a primitive such as `int` and throws an exception. Use a wrapper type like `Integer` for fields that may be absent.
 
 ## Summary
 

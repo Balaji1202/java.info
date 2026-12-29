@@ -41,9 +41,11 @@ The service doesn't know about HTTP. It just says what went wrong.
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 @RestControllerAdvice
-public class ApiExceptionHandler {
+public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(BookmarkNotFoundException.class)
     public ProblemDetail notFound(BookmarkNotFoundException e) {
@@ -55,19 +57,22 @@ public class ApiExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ProblemDetail invalid(MethodArgumentNotValidException e) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Invalid request content.");
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ProblemDetail problem = e.getBody();   // already 400 with "Invalid request content."
         Map<String, String> errors = new LinkedHashMap<>();
         e.getBindingResult().getFieldErrors()
-                .forEach(err -> errors.put(err.getField(), err.getDefaultMessage()));
+                .forEach(err -> errors.putIfAbsent(err.getField(), err.getDefaultMessage()));
         problem.setProperty("errors", errors);
-        return problem;
+        return handleExceptionInternal(e, problem, headers, status, request);
     }
 }
 ```
 
 `@RestControllerAdvice` applies to all controllers. Each `@ExceptionHandler` method handles one exception type and decides the response.
+
+Extending Spring's `ResponseEntityExceptionHandler` adds ready-made handlers for Spring's own exceptions: malformed JSON, missing parameters, unsupported methods, failed validation and more. Each gets the right 4xx status. To customize one of them, override its method instead of writing a new `@ExceptionHandler` for the same type (that would fail at startup as ambiguous). Here we override `handleMethodArgumentNotValid` to list each invalid field.
 
 ## ProblemDetail: a standard error format
 
@@ -83,7 +88,7 @@ public class ApiExceptionHandler {
 }
 ```
 
-Using a standard format means every error from your API looks the same, which makes life easier for the people writing clients. Set `spring.mvc.problemdetails.enabled=true` and Spring's own errors (bad JSON, missing parameters, unsupported methods) use this format too.
+Using a standard format means every error from your API looks the same, which makes life easier for the people writing clients. Because our handler extends `ResponseEntityExceptionHandler`, Spring's own errors use this format too. (Without a handler of your own, setting `spring.mvc.problemdetails.enabled=true` gives the same result for Spring's errors.)
 
 ## Unexpected errors
 
@@ -101,18 +106,26 @@ public ProblemDetail unexpected(Exception e) {
 
 Never send stack traces, SQL or internal class names to clients. They help attackers and confuse users.
 
+```warn header="A catch-all handler catches everything"
+`@ExceptionHandler(Exception.class)` matches every exception that no more specific handler in the same class covers. That's why extending `ResponseEntityExceptionHandler` matters: without it, a malformed JSON body or a missing parameter would end up here and become a 500 instead of a 400.
+```
+
 ## Mapping a whole family
 
-If your exceptions share a parent, one handler can cover many. Or put the status on the exception class itself:
+If your exceptions share a parent, one handler can cover many:
 
 ```java
-@ResponseStatus(HttpStatus.NOT_FOUND)
-public class NotFoundException extends RuntimeException { ... }
+@ExceptionHandler(NotFoundException.class)   // also handles every subclass of NotFoundException
+public ProblemDetail notFound(NotFoundException e) {
+    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+}
 ```
+
+You may also see the status put on the exception class itself, with `@ResponseStatus(HttpStatus.NOT_FOUND)`. That works only when no `@ExceptionHandler` catches the exception first, so it doesn't mix well with a catch-all handler like the one above.
 
 ## Summary
 
 - Services throw meaningful exceptions; they don't know about HTTP.
-- A `@RestControllerAdvice` class maps exceptions to status codes in one place.
+- A `@RestControllerAdvice` class maps exceptions to status codes in one place; extend `ResponseEntityExceptionHandler` so Spring's own errors keep their 4xx statuses.
 - Return `ProblemDetail` for a standard error format (RFC 9457).
 - Log unexpected errors fully, but send clients only a generic message.

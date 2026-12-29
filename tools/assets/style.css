@@ -65,6 +65,8 @@ details[open] summary{margin-bottom:.6em}
 .pager a:hover{background:var(--fg);color:var(--bg);text-decoration:none}
 .pager small{display:block;color:var(--muted);font-size:13px;font-weight:600}
 .pager .next{text-align:right;grid-column:2}
+.edit{margin-top:1.5em;font-size:14px;color:var(--muted)}
+.edit a{color:var(--muted)}
 .hero{background:var(--fg);color:var(--bg)}
 .part{max-width:1240px;margin:0 auto;padding:40px 28px 8px}
 .part-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;border-top:6px solid var(--fg);padding-top:14px;margin-bottom:18px}

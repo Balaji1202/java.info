@@ -21,6 +21,7 @@ OUT = ROOT / "build"
 ASSETS = Path(__file__).resolve().parent / "assets"
 HLJS = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0"
 SITE = "java.info"
+REPO = "https://github.com/Balaji1202/java.info"
 TAGLINE = "A Java tutorial from your first line of code to a production backend."
 
 NUMBERED = re.compile(r"^(\d+)-(.+)$")
@@ -164,10 +165,13 @@ def build():
             nxt = flat[i + 1][2]
             pager += f'<a class="next" href="{nxt["slug"]}.html"><small>Next →</small>{html.escape(nxt["title"])}</a>'
         pager += "</nav>"
+        src = a["path"].as_posix()
+        edit = (f'<p class="edit"><a href="{REPO}/edit/main/{src}">Edit this page on GitHub</a> · '
+                f'<a href="{REPO}/issues/new?title={html.escape(a["slug"])}%3A%20">Report a problem</a></p>')
         body = f"""<div class="layout"><aside class="side"><p class="sec-title"><span>{s['num']}</span>{html.escape(s['title'])}</p>
 <ol>{side}</ol></aside>
 <main class="article"><div class="crumbs"><a href="index.html">Contents</a> › <a href="index.html#part-{p['num']}">{html.escape(p['title'])}</a> › {html.escape(s['title'])}</div>
-<h1>{html.escape(a['title'])}</h1>{content}{pager}</main></div>"""
+<h1>{html.escape(a['title'])}</h1>{content}{pager}{edit}</main></div>"""
         (OUT / f"{a['slug']}.html").write_text(page(f"{a['title']} · {SITE}", body), encoding="utf-8")
 
     idx = f'<section class="intro"><h1>java<b>.info</b></h1><p>{TAGLINE} No programming experience needed: start at the top and keep going.</p></section>'
@@ -177,7 +181,7 @@ def build():
             lis = "".join(f'<li><a href="{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in s["articles"])
             idx += f'<div class="section-card"><h3><em>{s["num"]}</em>{html.escape(s["title"])}</h3><ol>{lis}</ol></div>'
         idx += "</div></section>"
-    idx += f"<footer>{SITE} is an open-source tutorial. Written for Java 25 and Spring Boot 4.</footer>"
+    idx += f'<footer>{SITE} is an <a href="{REPO}">open-source tutorial</a>: fixes and new articles are welcome. Written for Java 25 and Spring Boot 4.</footer>'
     (OUT / "index.html").write_text(page(f"{SITE}: learn Java step by step", idx), encoding="utf-8")
     words = sum(len(a["body"].split()) for _, _, a in flat)
     if BROKEN:

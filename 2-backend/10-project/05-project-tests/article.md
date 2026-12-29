@@ -259,7 +259,7 @@ class BookmarksApiIntegrationTest {
 
 This one test proves a lot: migrations run, Hibernate's mapping matches the schema, search works on a real database, duplicates are rejected, and one user can't see another's data.
 
-Docker must be running for it. On a machine without Docker, the unit and web-layer tests still run, and CI (which has Docker) runs all of them.
+Docker must be running for it. On a machine without Docker, this test fails while the unit and web-layer tests still pass; CI (which has Docker) runs all of them.
 
 ## Run everything
 

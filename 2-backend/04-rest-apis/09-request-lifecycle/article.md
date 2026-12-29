@@ -25,7 +25,7 @@ Before any request arrives:
 
 1. **Build time**: Maven compiled the code and assembled the classpath from `pom.xml`.
 2. **Boot**: Spring reads configuration, scans your classes, runs auto-configuration (creating the connection pool, Hibernate, Jackson…), creates your beans and injects them into each other.
-3. **Flyway** runs pending database migrations; **Hibernate** validates entities against the tables.
+3. **Flyway** runs pending database migrations; **Hibernate** checks entities against the tables (with `spring.jpa.hibernate.ddl-auto=validate`).
 4. **Tomcat** starts listening on port 8080.
 
 ## A GET request: `GET /api/bookmarks/42`

@@ -42,6 +42,9 @@ public class BankAccount {
     }
 
     public void withdraw(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("withdrawal must be positive");
+        }
         if (amount > balance) {
             throw new IllegalStateException("insufficient funds");
         }
@@ -71,13 +74,15 @@ The only way to change the balance is through `deposit` and `withdraw`, which en
 
 ## Getters and setters
 
-A method that returns a private field is a **getter** (`getBalance`). One that sets a field is a **setter**:
+A method that returns a private field is a **getter** (`getBalance`). One that sets a field is a **setter**. If `BankAccount` had a non-final `email` field, its setter would look like this:
 
 ```java
-public void setOwner(String owner) {
-    this.owner = owner;
+public void setEmail(String email) {
+    this.email = email;
 }
 ```
+
+(`owner` can't have a setter, because it's `final`.)
 
 Boolean getters are usually named `isX`: `isActive()`, `isEmpty()`.
 

@@ -141,6 +141,8 @@ Methods do things, so name them with verbs in camelCase: `calculateTotal`, `send
 
 A good method does **one thing**, and its name says what. If you struggle to name a method, it's probably doing too much.
 
+A method can also call itself. That's called recursion, and it's the topic of the [next article](info:recursion).
+
 ## Summary
 
 - A method is a named, reusable block of code.

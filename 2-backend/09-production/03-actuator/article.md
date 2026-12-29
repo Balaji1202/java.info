@@ -70,6 +70,8 @@ public class BookmarkService {
 }
 ```
 
+For following individual requests across services, see [Observability and distributed tracing](info:tracing).
+
 ## Summary
 
 - `spring-boot-starter-actuator` adds operational endpoints under `/actuator`.

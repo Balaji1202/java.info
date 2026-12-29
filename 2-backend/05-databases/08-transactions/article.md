@@ -86,7 +86,7 @@ public void placeOrder(Order order) {
 }
 ```
 
-Under load, this exhausts the connection pool. Do the database work in a short transaction, and the external calls outside it (or after commit, for example with events).
+Under load, this exhausts the connection pool. Do the database work in a short transaction, and the external calls outside it (or after commit, for example with [events](info:events)).
 
 ## Propagation
 

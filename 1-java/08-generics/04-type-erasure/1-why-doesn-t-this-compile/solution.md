@@ -1,0 +1,1 @@
+After erasure, both methods become `print(List items)`, so they'd have identical signatures in the bytecode. The compiler reports "name clash: both methods have the same erasure". Give them different names, such as `printNames` and `printNumbers`.

@@ -39,7 +39,7 @@ spring.servlet.multipart.max-file-size=5MB
 spring.servlet.multipart.max-request-size=6MB
 ```
 
-Larger uploads are rejected before your code runs, with a `MaxUploadSizeExceededException`, which you can map to 413 Payload Too Large in your [exception handler](info:error-handling-api).
+Larger uploads are rejected before your code runs, with a `MaxUploadSizeExceededException`, which you can map to 413 Content Too Large in your [exception handler](info:error-handling-api).
 
 ## Treat uploads as untrusted
 

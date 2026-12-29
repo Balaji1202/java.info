@@ -104,7 +104,7 @@ For a few fields, a [record](info:records) with a constructor or a couple of sta
 
 ## Singleton
 
-A **singleton** is a class with exactly one instance in the application. The classic Java implementation:
+A **singleton** is a class with exactly one instance in the application. Older code often uses a private constructor and a `static final` field; the simplest modern implementation is an enum:
 
 ```java
 public enum AppClock {

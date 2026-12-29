@@ -37,6 +37,8 @@ do {
 } while (!answer.equals("yes"));
 ```
 
+(`Scanner` reads what the user types; it needs `import java.util.Scanner;` at the top of the file. See [Input and output](info:input-output).)
+
 It's useful for "ask until valid" situations, but rare otherwise.
 
 ## The for loop

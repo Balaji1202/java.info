@@ -37,7 +37,7 @@ static double totalArea(List<Shape> shapes) {
     return total;
 }
 
-totalArea(List.of(new Circle(1), new Rectangle(2, 3), new Circle(2)));
+totalArea(List.of(new Circle(1), new Rectangle(2, 3), new Circle(2)));   // 21.707963267948966
 ```
 
 `totalArea` only knows about `Shape`. Yet `s.area()` runs the circle's formula for circles and the rectangle's for rectangles. Java picks the method based on the **actual class of the object** at run time, not the type of the variable. This is called **dynamic dispatch**.

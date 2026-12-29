@@ -13,9 +13,13 @@ System.out.println("never printed");
 
 ```
 Exception in thread "main" java.lang.NumberFormatException: For input string: "abc"
-	at java.base/java.lang.Integer.parseInt(Integer.java:661)
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:565)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
 	at Main.main(Main.java:3)
 ```
+
+Read a stack trace from the top: the first line says what went wrong, and the line that mentions your own class (`Main.main`) shows where in your code it happened. The exact line numbers inside the JDK vary between Java versions.
 
 ## try and catch
 

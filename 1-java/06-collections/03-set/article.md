@@ -45,7 +45,7 @@ Set<String> hash = new HashSet<>(List.of("pear", "apple", "fig"));
 Set<String> linked = new LinkedHashSet<>(List.of("pear", "apple", "fig"));
 Set<String> tree = new TreeSet<>(List.of("pear", "apple", "fig"));
 
-System.out.println(hash);    // some order, e.g. [fig, apple, pear]
+System.out.println(hash);    // some order, e.g. [apple, pear, fig]
 System.out.println(linked);  // [pear, apple, fig]
 System.out.println(tree);    // [apple, fig, pear]
 ```
@@ -67,10 +67,10 @@ Set<String> a = new HashSet<>(Set.of("java", "sql", "git"));
 Set<String> b = Set.of("git", "docker", "java");
 
 Set<String> union = new HashSet<>(a);
-union.addAll(b);          // [java, sql, git, docker]
+union.addAll(b);          // java, sql, git, docker (in some order)
 
 Set<String> common = new HashSet<>(a);
-common.retainAll(b);      // [java, git]
+common.retainAll(b);      // java, git (in some order)
 
 Set<String> onlyA = new HashSet<>(a);
 onlyA.removeAll(b);       // [sql]

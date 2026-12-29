@@ -99,7 +99,7 @@ There are log n levels of splitting, and each level does O(n) work merging, so m
 ### What Java uses
 
 - **Objects** (`Collections.sort`, `List.sort`, `Arrays.sort` on objects) use **TimSort**, a merge sort variant that detects already sorted runs. It's stable and O(n log n). Stability matters when you sort by one field and then another; see [Sorting: Comparable and Comparator](info:sorting).
-- **Primitives** (`Arrays.sort(int[])`) use a dual-pivot **quicksort**, very fast on average. Stability doesn't matter for plain numbers.
+- **Primitives** (`Arrays.sort(int[])`) use a dual-pivot **quicksort**, very fast on average, with fallbacks that keep even the worst case at O(n log n). Stability doesn't matter for plain numbers.
 
 O(n log n) is the best possible for sorting by comparing items, so you won't beat the built-in sorts by writing your own.
 

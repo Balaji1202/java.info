@@ -14,7 +14,7 @@ public record Rectangle(double width, double height) implements Shape { }
 
 - `sealed ... permits A, B, C` names the only allowed subtypes.
 - Each permitted subtype must be `final` (records are automatically), `sealed` itself, or `non-sealed` (which opens it up again).
-- The permitted classes must be in the same package (or module). If they're in the same file, you can leave out `permits` and Java infers it.
+- The permitted classes must be in the same module as the sealed type, or, if you don't use modules, in the same package. If they're in the same file, you can leave out `permits` and Java infers it.
 
 ## Why seal a type?
 

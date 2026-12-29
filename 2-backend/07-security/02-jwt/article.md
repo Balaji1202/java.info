@@ -4,10 +4,10 @@ Many APIs don't handle logins themselves. Users sign in with an **identity provi
 
 ## What a JWT is
 
-A **JSON Web Token** has three Base64-encoded parts separated by dots: `header.payload.signature`.
+A **JSON Web Token** has three Base64URL-encoded parts separated by dots: `header.payload.signature`.
 
 ```
-eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhc2hhIiwic2NvcGUiOiJib29rbWFya3M6d3JpdGUiLCJleHAiOjE3OTk5OTk5OTl9.Sig...
+eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2xvZ2luLmV4YW1wbGUuY29tIiwic3ViIjoiYXNoYSIsInNjb3BlIjoiYm9va21hcmtzOnJlYWQgYm9va21hcmtzOndyaXRlIiwiZXhwIjoxNzk5OTk5OTk5fQ.Sig...
 ```
 
 Decoded, the payload contains **claims**:

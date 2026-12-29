@@ -41,7 +41,7 @@ Map<String, Integer> counts = new HashMap<>();
 for (String word : text.split(" ")) {
     counts.put(word, counts.getOrDefault(word, 0) + 1);
 }
-System.out.println(counts);   // {the=3, cat=1, and=2, hat=1, bat=1} (order may vary)
+System.out.println(counts);   // {the=3, bat=1, and=2, cat=1, hat=1} (order may vary)
 ```
 
 The `merge` method does the same in one call:

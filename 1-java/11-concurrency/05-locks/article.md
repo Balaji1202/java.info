@@ -77,7 +77,7 @@ CountDownLatch ready = new CountDownLatch(3);
 
 for (String service : List.of("db", "cache", "search")) {
     Thread.startVirtualThread(() -> {
-        connect(service);
+        connect(service);            // connect() stands for your own setup code
         ready.countDown();           // one more is done
     });
 }
@@ -118,7 +118,7 @@ log.info("handling {}", requestId.get());
 requestId.remove();   // clean up: threads in pools are reused!
 ```
 
-Forgetting `remove()` in a thread pool leaks the value into the next task that runs on that thread. Java 25 adds **scoped values** (`ScopedValue`), a safer alternative whose value is bound for a block of code and disappears automatically when it ends.
+Forgetting `remove()` in a thread pool leaks the value into the next task that runs on that thread. Java 25 finalizes **scoped values** (`ScopedValue`), a safer alternative whose value is bound for a block of code and disappears automatically when it ends. See [Structured concurrency](info:structured-concurrency).
 
 ## Which tool?
 

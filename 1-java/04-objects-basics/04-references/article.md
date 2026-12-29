@@ -118,7 +118,7 @@ account.deposit(10);
 //   Cannot invoke "BankAccount.deposit(double)" because "account" is null
 ```
 
-This is the infamous **NullPointerException** (NPE). Modern Java gives helpful messages that name exactly which variable was null.
+This is the infamous **NullPointerException** (NPE). Modern Java gives helpful messages that say exactly what was null. (If you compile with plain `javac`, the message shows `"<local1>"` instead of the variable name. IDEs and build tools like Maven and Gradle compile with the `-g` option, which keeps the names.)
 
 ### Avoiding NullPointerExceptions
 

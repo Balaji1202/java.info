@@ -4,7 +4,7 @@ Some data is expensive to compute or fetch but rarely changes: a product catalog
 
 ## Spring's cache abstraction
 
-Enable caching once:
+Add `spring-boot-starter-cache`, then enable caching once:
 
 ```java
 @SpringBootApplication

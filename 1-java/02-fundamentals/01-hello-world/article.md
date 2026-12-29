@@ -86,7 +86,7 @@ void main() {
 }
 ```
 
-Java wraps it in a class for you. `IO.println` is a shorter way to print that's available in these files.
+Java wraps it in a class for you. `IO.println` is a shorter way to print. The `IO` class was also added in Java 25, and you can use it in any program, not only in compact source files.
 
 This form is great for quick experiments and scripts. Real applications, though, are always made of regular classes, and you'll see the full form everywhere in existing code. So this tutorial uses the full form, and you should be comfortable reading both.
 

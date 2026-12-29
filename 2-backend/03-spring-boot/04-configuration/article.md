@@ -97,7 +97,7 @@ java -jar app.jar --server.port=9090
 SERVER_PORT=9090 java -jar app.jar
 ```
 
-Environment variable names are the property name in upper case, with `.` and `-` replaced by `_`: `spring.datasource.url` → `SPRING_DATASOURCE_URL`. This is how settings are usually provided in containers and cloud platforms.
+Environment variable names are the property name in upper case, with `.` replaced by `_` and `-` removed: `spring.datasource.url` → `SPRING_DATASOURCE_URL`, `bookmarks.max-per-user` → `BOOKMARKS_MAXPERUSER`. This is how settings are usually provided in containers and cloud platforms.
 
 ## Profiles
 

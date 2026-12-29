@@ -18,9 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
@@ -66,7 +66,7 @@ A second job can build the Docker image after tests pass on `main` and push it t
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -89,7 +89,7 @@ Credentials such as registry passwords and cloud keys go into **Settings → Sec
 - **Keep CI fast.** Cache dependencies; run slow end-to-end suites separately if needed. A build that takes 30 minutes gets ignored.
 - **Fix red builds immediately.** A broken `main` blocks everyone.
 - **Add checks gradually**: formatting (Spotless), static analysis, dependency vulnerability scanning (GitHub's Dependabot alerts), test coverage reports.
-- **Pin action versions** (`@v4`) so upgrades are deliberate.
+- **Pin action versions** (`@v5`) so upgrades are deliberate.
 
 ## Summary
 

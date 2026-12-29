@@ -37,7 +37,7 @@ public void transfer(Account from, Account to, double amount) {
 }
 ```
 
-Note that reads need synchronization too. Without it, one thread may not see another thread's changes at all, because CPUs cache values. Synchronization guarantees **visibility** as well as one-at-a-time access.
+Note that reads need synchronization too. Without it, one thread may see a stale value, or never see another thread's changes at all, because the compiler and the CPU are allowed to keep values in registers and caches and to reorder operations. Synchronization guarantees **visibility** as well as one-at-a-time access: everything a thread wrote before releasing a lock is visible to the next thread that takes the same lock.
 
 ## Deadlocks
 
@@ -54,7 +54,7 @@ Synchronization is easy to get subtly wrong. The most reliable approaches avoid 
 
 ## volatile
 
-A field marked `volatile` guarantees that every read sees the latest write from any thread:
+A field marked `volatile` guarantees that a read sees the most recent write to it from any thread:
 
 ```java
 private volatile boolean running = true;
@@ -62,7 +62,7 @@ private volatile boolean running = true;
 public void stop() { running = false; }
 
 public void loop() {
-    while (running) { doWork(); }
+    while (running) { doWork(); }   // doWork() stands for your own code
 }
 ```
 

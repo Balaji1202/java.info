@@ -59,7 +59,7 @@ The same applies to `@Cacheable`, `@Async` and the rest. Fixes:
 - move the annotated method into a different bean and inject it,
 - or put the annotation on the outer method instead.
 
-Also, the proxy can only intercept methods it can override: **public, non-final** methods. Annotations on private methods are silently ignored.
+Also, the proxy can only intercept methods it can override, so annotations on **private**, **final** or **static** methods are silently ignored. Make annotated methods `public`: that's what every Spring feature supports. (Since Spring Framework 6, `@Transactional` also works on protected and package-private methods of class-based proxies, but other annotations may not.)
 
 ## Writing your own aspect
 

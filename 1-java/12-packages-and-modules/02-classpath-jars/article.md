@@ -44,7 +44,8 @@ Spring Boot builds a special "fat" executable JAR that contains your code **and 
 
 The most common runtime errors related to the classpath:
 
-- `ClassNotFoundException` / `NoClassDefFoundError`: a class that was available when compiling isn't on the classpath at run time. Usually a missing library.
+- `NoClassDefFoundError`: a class that was available when compiling isn't on the classpath at run time. Usually a missing library.
+- `ClassNotFoundException`: code asked for a class by name (for example with `Class.forName`, as frameworks do) and it isn't on the classpath.
 - `NoSuchMethodError`: two different versions of a library are mixed, and the one loaded doesn't have the method the code expects.
 
 ## You won't do this by hand

@@ -34,7 +34,7 @@ To override, the method must have the same name, the same parameter types, and a
 
 ```java
 @Override
-public double monthlyfee() { ... }   // error: method does not override a method from its superclass
+public double monthlyfee() { ... }   // error: method does not override or implement a method from a supertype
 ```
 
 Without `@Override`, this would silently create a new, unrelated method, and the parent's version would keep being called. It's a cheap safety net, so always use it.

@@ -70,7 +70,7 @@ Month arithmetic is smart: `LocalDate.of(2026, 1, 31).plusMonths(1)` gives `2026
 Period age = Period.between(birthday, today);
 System.out.println(age.getYears() + " years");
 
-// Count a single unit
+// Count a single unit (ChronoUnit is in java.time.temporal)
 long days = ChronoUnit.DAYS.between(today, due);   // 30
 
 // Time-based: hours, minutes, seconds
@@ -106,6 +106,8 @@ LocalDate back = LocalDate.parse("15 Aug 1995", fmt);
 DateTimeFormatter withTime = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 meeting.format(withTime);                           // "15/03/2026 14:30"
 ```
+
+Month and day names like `Aug` follow your computer's language settings, so on a German system `MMM` gives `Aug.`. To get the same result everywhere, pass a locale: `DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)`.
 
 Common pattern letters: `yyyy` year, `MM` month number, `MMM` short month name, `dd` day, `HH` hour (0–23), `mm` minutes, `ss` seconds.
 

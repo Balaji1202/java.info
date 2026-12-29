@@ -83,7 +83,7 @@ But those local variables must be **effectively final**: never reassigned after 
 
 ```java
 int count = 0;
-names.forEach(n -> count++);   // error: variable used in lambda should be final or effectively final
+names.forEach(n -> count++);   // error: local variables referenced from a lambda expression must be final or effectively final
 ```
 
 This restriction prevents confusing bugs, especially when lambdas run on other threads. For counting and summing, use streams instead (see [Streams, introduction](info:streams)).

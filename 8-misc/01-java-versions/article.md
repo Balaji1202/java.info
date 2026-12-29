@@ -4,7 +4,7 @@ Java has evolved a lot, and real projects run on many different versions. Knowin
 
 ## The release cadence
 
-Since 2018, a new Java version is released every six months, in March and September. Every two years, one version is a **long-term support (LTS)** release that vendors maintain for many years. Most companies run LTS versions.
+Since 2018, a new Java version is released every six months, in March and September. Some versions are **long-term support (LTS)** releases that vendors maintain for many years: Java 11 and 17 came three years apart, and since Java 17 there's a new LTS every two years (21, 25). Most companies run LTS versions.
 
 | Version | Released | LTS |
 |---|---|---|
@@ -46,7 +46,7 @@ Here's where the features in this tutorial came from.
 - pattern matching for `instanceof` (16)
 - `Stream.toList()` (16)
 - sealed classes (17)
-- helpful `NullPointerException` messages (14)
+- helpful `NullPointerException` messages (14, on by default since 15)
 
 **Java 18–21**
 
@@ -59,6 +59,7 @@ Here's where the features in this tutorial came from.
 
 - unnamed variables and patterns, `_` (22)
 - Markdown in Javadoc comments, `///` (23)
+- [stream gatherers](info:gatherers), `Stream.gather` (24)
 - compact source files and instance `main` methods, `IO.println` (25)
 - module import declarations, `import module` (25)
 - flexible constructor bodies: statements before `super(...)` (25)
@@ -66,7 +67,7 @@ Here's where the features in this tutorial came from.
 
 ## Preview features
 
-New language features often appear first as **preview features**: complete but not final, enabled with `--enable-preview`. They usually become standard a release or two later, sometimes with changes. Don't use preview features in production code.
+New language features often appear first as **preview features**: complete but not final, enabled with `--enable-preview`. They usually become standard a release or two later, sometimes with changes. Don't use preview features in production code. For example, [structured concurrency](info:structured-concurrency) is still a preview feature in Java 25.
 
 ## Which version should you use?
 
@@ -74,6 +75,6 @@ For new projects, use the **latest LTS**: Java 25 at the time of writing. Spring
 
 ## Summary
 
-- A new version every six months; an LTS every two years (8, 11, 17, 21, 25).
+- A new version every six months; LTS versions are 8, 11, 17, 21 and 25, now every two years.
 - Java 8 brought lambdas, streams and `java.time`; 16–21 brought records, sealed types, pattern matching and virtual threads.
 - Use the latest LTS for new projects; avoid preview features in production.

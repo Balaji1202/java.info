@@ -138,7 +138,7 @@ String emoji = "👋";
 System.out.println(emoji.length());   // 2!
 ```
 
-Why 2? Internally, a `String` is a sequence of 16-bit `char` values. Most characters fit in one, but some (including many emoji) need two. For everyday text in most languages this doesn't matter. If you need to count user-visible characters precisely, use `text.codePoints().count()`.
+Why 2? Internally, a `String` is a sequence of 16-bit `char` values. Most characters fit in one, but some (including many emoji) need two. For everyday text in most languages this doesn't matter. `text.codePoints().count()` counts whole Unicode characters (code points) instead, so it gives 1 for `"👋"`. Even that isn't always what a person sees: `"नमस्ते"` is 6 code points but looks like 3 letters. Counting what users see precisely needs `java.text.BreakIterator`.
 
 ## Summary
 

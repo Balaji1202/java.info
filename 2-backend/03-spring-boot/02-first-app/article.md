@@ -117,7 +117,7 @@ public Greeting greeting(@RequestParam(defaultValue = "world") String name) {
 ```
 
 ```bash
-curl http://localhost:8080/greeting?name=Asha
+curl "http://localhost:8080/greeting?name=Asha"
 # {"message":"Hello, Asha","at":"2026-03-15T09:30:12.345Z"}
 ```
 

@@ -75,15 +75,15 @@ public enum CoffeeSize {
     MEDIUM(350, 150),
     LARGE(450, 180);
 
-    private final int millilitres;
+    private final int milliliters;
     private final int priceInRupees;
 
-    CoffeeSize(int millilitres, int priceInRupees) {
-        this.millilitres = millilitres;
+    CoffeeSize(int milliliters, int priceInRupees) {
+        this.milliliters = milliliters;
         this.priceInRupees = priceInRupees;
     }
 
-    public int millilitres() { return millilitres; }
+    public int milliliters() { return milliliters; }
     public int price() { return priceInRupees; }
 
     public boolean isLarge() {

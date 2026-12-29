@@ -20,7 +20,8 @@ Because the type argument doesn't exist at run time, some things are impossible:
 
 ```java
 // Can't check the type argument
-if (list instanceof List<String>) { }       // error
+Object value = loadSomething();
+if (value instanceof List<String>) { }      // error: Object cannot be safely cast to List<String>
 
 // Can't create an instance of T
 public <T> T create() {
@@ -34,6 +35,8 @@ T[] array = new T[10];                       // error
 void process(List<String> list) { }
 void process(List<Integer> list) { }         // error: same erasure
 ```
+
+You can check the raw type with a wildcard, `value instanceof List<?>`, because that doesn't claim anything about the elements. (The compiler does accept `instanceof List<String>` when it can already prove the type from the variable's declared type, for example `Collection<String> c; c instanceof List<String>`, because no run-time check of the element type is needed.)
 
 ## Workarounds
 
@@ -56,5 +59,5 @@ Rarely. The compiler catches type errors before erasure happens, so your code is
 ## Summary
 
 - Generic type arguments are checked at compile time and erased at run time.
-- You can't use `instanceof List<String>`, `new T()`, or `new T[]`.
+- You can't use `new T()` or `new T[]`, and you can't check `obj instanceof List<String>` on an arbitrary object; use `List<?>` instead.
 - Pass a `Class<T>` when code needs the type at run time.

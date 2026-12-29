@@ -47,7 +47,7 @@ for (String name : names) {
 }
 ```
 
-The loop's hidden iterator notices that the list changed underneath it and stops, rather than risk skipping or repeating items.
+The loop's hidden iterator notices that the list changed underneath it and stops, rather than risk skipping or repeating items. This check is best-effort: in some cases, such as removing the second-to-last item, the loop just ends early and silently skips an item. Either way, the code is wrong.
 
 Safe alternatives:
 

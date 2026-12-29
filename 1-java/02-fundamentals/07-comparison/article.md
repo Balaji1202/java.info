@@ -65,7 +65,7 @@ if (command.equalsIgnoreCase("QUIT")) { ... }   // ignores upper/lower case
 ```
 
 ```warn header="== on strings sometimes seems to work"
-Java reuses identical string literals, so `"hi" == "hi"` happens to be `true`. That's an implementation detail, and strings that come from user input, files or calculations won't behave this way. Always use `equals` for strings.
+Java stores each distinct string literal only once, so `"hi" == "hi"` is `true`: both sides are the very same object. Strings that come from user input, files or calculations are new objects, so `==` on them usually gives `false` even when the text matches. Always use `equals` for strings.
 ```
 
 If the variable might be `null`, put the known value first to avoid a `NullPointerException`:

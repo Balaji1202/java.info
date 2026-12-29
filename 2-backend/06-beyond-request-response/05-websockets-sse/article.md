@@ -47,6 +47,7 @@ const source = new EventSource("/api/imports/42/progress");
 source.addEventListener("progress", e => {
   const { percent } = JSON.parse(e.data);
   progressBar.value = percent;
+  if (percent === 100) source.close();   // otherwise the browser reconnects
 });
 ```
 

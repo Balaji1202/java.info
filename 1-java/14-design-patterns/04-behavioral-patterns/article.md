@@ -65,15 +65,15 @@ A **template method** defines the steps of an algorithm in a base class, and let
 public abstract class DataImport {
     public final ImportResult run(Path file) {   // final: the steps are fixed
         List<String> rows = read(file);
-        List<Record> records = rows.stream().map(this::parse).toList();
-        validate(records);
-        return save(records);
+        List<Item> items = rows.stream().map(this::parse).toList();
+        validate(items);
+        return save(items);
     }
 
     protected List<String> read(Path file) { ... }        // shared
-    protected abstract Record parse(String row);          // each import differs here
-    protected void validate(List<Record> records) { }     // optional hook
-    protected abstract ImportResult save(List<Record> records);
+    protected abstract Item parse(String row);            // each import differs here
+    protected void validate(List<Item> items) { }         // optional hook
+    protected abstract ImportResult save(List<Item> items);
 }
 ```
 

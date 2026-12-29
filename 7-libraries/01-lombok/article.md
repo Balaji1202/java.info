@@ -12,7 +12,9 @@ Java classes used to need a lot of repetitive code: getters, setters, constructo
 </dependency>
 ```
 
-Lombok is an **annotation processor**: it hooks into the compiler. IntelliJ supports it out of the box; make sure annotation processing is enabled if you see errors about missing getters. With Spring Boot's parent, Maven is configured for it; in Gradle, declare it as both `compileOnly` and `annotationProcessor`.
+Lombok is an **annotation processor**: it hooks into the compiler. IntelliJ supports it out of the box; make sure annotation processing is enabled if you see errors about missing getters.
+
+Since Java 23, `javac` no longer runs annotation processors just because they're on the classpath. In Maven, also list Lombok under `annotationProcessorPaths` in the `maven-compiler-plugin` configuration (Spring Initializr generates this for you). In Gradle, declare it as both `compileOnly` and `annotationProcessor`.
 
 ## The annotations you'll see most
 

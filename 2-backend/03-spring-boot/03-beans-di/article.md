@@ -109,7 +109,7 @@ Resolve it by marking one as the default with `@Primary`, or by choosing explici
 ## Common startup errors
 
 - **"No qualifying bean of type X"**: X isn't a bean. Did you forget `@Service`? Is the class outside the main package? Is the starter that provides it missing?
-- **"The dependencies of some of the beans form a cycle"**: A needs B and B needs A. Restructure: usually a third class should hold the shared logic.
+- **"The dependencies of some of the beans in the application context form a cycle"**: A needs B and B needs A. Restructure: usually a third class should hold the shared logic.
 
 ## Summary
 

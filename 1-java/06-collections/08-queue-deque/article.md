@@ -79,7 +79,7 @@ Printing a `PriorityQueue` shows its internal layout, not sorted order. Only `po
 
 ## Sequenced collections (Java 21)
 
-Java 21 added a common interface for collections with a defined order, called `SequencedCollection`. It gives lists, deques, `LinkedHashSet` and `LinkedHashMap` the same methods for both ends:
+Java 21 added a common interface for collections with a defined order, called `SequencedCollection`. It gives lists, deques, `LinkedHashSet` and `TreeSet` the same methods for both ends:
 
 ```java
 list.getFirst();  list.getLast();
@@ -87,6 +87,8 @@ list.addFirst(x); list.addLast(x);
 list.removeFirst(); list.removeLast();
 list.reversed();   // a reversed view
 ```
+
+Sorted sets like `TreeSet` support everything except `addFirst` and `addLast`, since their order is decided by sorting. Maps with an order, `LinkedHashMap` and `TreeMap`, get matching methods through `SequencedMap`: `firstEntry()`, `lastEntry()`, `pollFirstEntry()` and `reversed()`.
 
 ## Summary
 

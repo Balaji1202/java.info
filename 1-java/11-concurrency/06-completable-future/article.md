@@ -11,7 +11,9 @@ CompletableFuture<String> userFuture =
         CompletableFuture.supplyAsync(() -> fetchUser(42));   // runs in the background
 ```
 
-`supplyAsync` runs the task on a shared background pool and immediately returns a `CompletableFuture`. You can pass your own executor as a second argument.
+Here `fetchUser` stands for any slow call of your own, such as a database or HTTP request.
+
+`supplyAsync` runs the task on a shared background pool (the common `ForkJoinPool`) and immediately returns a `CompletableFuture`. You can pass your own executor as a second argument.
 
 ## Chaining steps
 
@@ -23,6 +25,8 @@ CompletableFuture<String> greeting = CompletableFuture
 
 greeting.thenAccept(System.out::println);             // when done, print it
 ```
+
+`thenAccept` doesn't wait. The common pool's threads are daemon threads, so if `main` ends first, the program can exit before anything is printed. In a small test program, call `greeting.join()` at the end to wait, as shown below.
 
 | Method | Use when the next step… |
 |---|---|

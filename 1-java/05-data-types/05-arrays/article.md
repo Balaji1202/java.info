@@ -48,7 +48,7 @@ for (int score : scores) {       // when you don't need the index
 Printing an array directly gives something unhelpful:
 
 ```java
-System.out.println(scores);                    // [I@1b6d3586
+System.out.println(scores);                    // [I@1b6d3586 (the part after @ varies)
 System.out.println(Arrays.toString(scores));   // [90, 80, 82]
 ```
 

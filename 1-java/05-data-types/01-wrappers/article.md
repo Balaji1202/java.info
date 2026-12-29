@@ -61,7 +61,7 @@ System.out.println(c == d);       // false!
 System.out.println(c.equals(d));  // true
 ```
 
-Java caches `Integer` objects from −128 to 127, so small numbers seem to work with `==`. Larger ones don't. Use `equals`, or unbox to `int` first.
+Java caches `Integer` objects from −128 to 127, so small numbers seem to work with `==`. Larger ones usually don't. (The upper limit of the cache can be raised with a JVM option, so the result for 128 isn't even guaranteed.) Use `equals`, or unbox to `int` first.
 
 ## Useful static methods
 

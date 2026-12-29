@@ -51,7 +51,7 @@ bucket 3: –
 
 - Lookups, inserts and removals are **O(1) on average**: one hash, one bucket, a few `equals` calls.
 - When the map gets about 75% full (the **load factor**), it doubles its bucket array and redistributes every entry (rehashing).
-- If many keys share a bucket, that bucket gets slow. Java turns crowded buckets into small balanced trees, so the worst case is O(log n) rather than O(n).
+- If many keys share a bucket, that bucket gets slow. When one bucket holds more than 8 entries (and the map has at least 64 buckets), Java turns it into a small balanced tree. If the keys are `Comparable`, like `String` and `Integer`, the worst case is then O(log n) rather than O(n).
 
 This explains the rules from [equals and hashCode](info:equals-hashcode):
 

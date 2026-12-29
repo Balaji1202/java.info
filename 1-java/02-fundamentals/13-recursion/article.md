@@ -63,7 +63,7 @@ This is the same stack you see in a stack trace when an exception happens, and i
 
 ## Stack overflow
 
-The stack has limited room, enough for several thousand frames. If recursion never reaches its base case, or just goes too deep, the program crashes:
+The stack has limited room: typically enough for some thousands to a few tens of thousands of frames, depending on how much each frame holds. If recursion never reaches its base case, or just goes too deep, the program crashes:
 
 ```java
 static long broken(int n) {

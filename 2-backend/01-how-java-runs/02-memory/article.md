@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Memory: stack and heap
+
+This is a deep dive: it builds on [Garbage collection](info:garbage-collection) and [references](info:references), and looks at the stack, the heap and garbage collectors. You can skip it and continue with [Maven basics](info:maven).
 
 The JVM organizes memory into areas with different purposes. The two that matter most for understanding your programs are the **stack** and the **heap**.
 

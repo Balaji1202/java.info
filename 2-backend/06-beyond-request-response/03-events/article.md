@@ -2,7 +2,7 @@
 
 When something important happens, several unrelated things often need to react: a new user registers, so send a welcome email, create default settings, and notify analytics. Putting all of those calls into `UserService.register` ties it to every feature that cares. **Application events** decouple them: the service announces what happened, and listeners react.
 
-This is the [observer pattern](info:behavioral-patterns), built into Spring.
+This is the **observer pattern**, built into Spring: one object (the publisher) announces changes, and any number of other objects (the observers, here called listeners) register to be told about them, without the publisher knowing who they are. The deep dive [Behavioral patterns](info:behavioral-patterns) shows the pattern in plain Java.
 
 ## Publishing an event
 

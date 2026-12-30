@@ -78,16 +78,26 @@ def load():
                 f = art / "article.md"
                 if not f.exists():
                     continue
-                title, body = title_of(f.read_text(encoding="utf-8"), f)
+                text = f.read_text(encoding="utf-8")
+                deep = False
+                # Optional metadata before a '---' line, like a task's importance: "deep: true"
+                # marks a deep dive that readers can skip.
+                head, sep, rest = text.partition("\n---\n")
+                if sep and not head.lstrip().startswith("#"):
+                    deep = bool(re.search(r"^\s*deep:\s*true\s*$", head, re.M))
+                    text = rest
+                title, body = title_of(text, f)
                 tasks = [read_task(t) for t in numbered_dirs(art) if (t / "task.md").exists()]
                 section["articles"].append({"slug": NUMBERED.match(art.name).group(2), "title": title,
-                                            "body": body, "tasks": tasks, "path": f.relative_to(ROOT)})
+                                            "body": body, "tasks": tasks, "path": f.relative_to(ROOT),
+                                            "deep": deep})
             if section["articles"]:
                 parts[key]["sections"].append(section)
     return [parts[k] for k in sorted(parts)]
 
 
 BROKEN = []
+DEEP_BADGE = ' <span class="deep" title="Deep dive: optional, skip it and keep going">Deep dive</span>'
 CALLOUT = re.compile(r'^```(smart|warn)(?: header="([^"]*)")?\n(.*?)\n```$', re.M | re.S)
 
 
@@ -137,6 +147,17 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy(ASSETS / "style.css", OUT / "style.css")
+    # Images live next to the article that uses them, like javascript.info, and are
+    # referenced by file name: ![Architecture](url-shortener-architecture.svg).
+    # They are served from one folder, so file names must be unique across the site.
+    images = {}
+    for img in sorted(ROOT.glob("[0-9]*/**/*")):
+        if img.suffix.lower() in {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            if img.name in images:
+                sys.exit(f"duplicate image name: {img.name} ({images[img.name]} and {img})")
+            images[img.name] = img
+            shutil.copy(img, OUT / img.name)
+
 
     for p in parts:
         for si, s in enumerate(p["sections"], 1):
@@ -144,7 +165,7 @@ def build():
 
     for i, (p, s, a) in enumerate(flat):
         side = "".join(
-            f'<li{" class=current" if x is a else ""}><a href="{x["slug"]}.html">{html.escape(x["title"])}</a></li>'
+            f'<li{" class=current" if x is a else ""}><a href="{x["slug"]}.html">{html.escape(x["title"])}{DEEP_BADGE if x["deep"] else ""}</a></li>'
             for x in s["articles"])
         content = to_html(a["body"], slugset, a["path"])
         if a["tasks"]:
@@ -171,14 +192,14 @@ def build():
         body = f"""<div class="layout"><aside class="side"><p class="sec-title"><span>{s['num']}</span>{html.escape(s['title'])}</p>
 <ol>{side}</ol></aside>
 <main class="article"><div class="crumbs"><a href="index.html">Contents</a> › <a href="index.html#part-{p['num']}">{html.escape(p['title'])}</a> › {html.escape(s['title'])}</div>
-<h1>{html.escape(a['title'])}</h1>{content}{pager}{edit}</main></div>"""
+<h1>{html.escape(a['title'])}{DEEP_BADGE if a['deep'] else ''}</h1>{content}{pager}{edit}</main></div>"""
         (OUT / f"{a['slug']}.html").write_text(page(f"{a['title']} · {SITE}", body), encoding="utf-8")
 
     idx = f'<section class="intro"><h1>java<b>.info</b></h1><p>{TAGLINE} No programming experience needed: start at the top and keep going.</p></section>'
     for p in parts:
         idx += f'<section class="part" id="part-{p["num"]}"><div class="part-head"><div class="num">{p["num"]}</div><div><h2>{html.escape(p["title"])}</h2><p>{html.escape(p["intro"])}</p></div></div><div class="sections">'
         for s in p["sections"]:
-            lis = "".join(f'<li><a href="{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in s["articles"])
+            lis = "".join(f'<li><a href="{a["slug"]}.html">{html.escape(a["title"])}</a>{DEEP_BADGE if a["deep"] else ""}</li>' for a in s["articles"])
             idx += f'<div class="section-card"><h3><em>{s["num"]}</em>{html.escape(s["title"])}</h3><ol>{lis}</ol></div>'
         idx += "</div></section>"
     idx += f'<footer>{SITE} is an <a href="{REPO}">open-source tutorial</a>: fixes and new articles are welcome. Written for Java 25 and Spring Boot 4.</footer>'

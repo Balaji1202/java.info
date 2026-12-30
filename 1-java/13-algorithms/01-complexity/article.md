@@ -80,7 +80,7 @@ Complexity applies to memory as well. The `HashSet` version above uses O(n) extr
 
 ## Average and worst case
 
-Some operations are fast on average but slow in rare cases. A `HashMap` lookup is O(1) on average, but if many keys land in the same bucket, it gets slower. Sorting algorithms have different worst cases. The next article, [How collections work inside](info:collections-internals), shows where these numbers come from.
+Some operations are fast on average but slow in rare cases. A `HashMap` lookup is O(1) on average, but if many keys land in the same bucket, it gets slower. Sorting algorithms have different worst cases. If you want to see where these numbers come from, the optional deep dive [How collections work inside](info:collections-internals) explains it.
 
 ## In backend code
 

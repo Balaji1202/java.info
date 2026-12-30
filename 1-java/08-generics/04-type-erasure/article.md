@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Type erasure
+
+This is a deep dive: it builds on [Generics, the basics](info:generics) and explains what happens to type arguments at run time. You can skip it and continue with [Exceptions: try, catch, finally](info:exceptions).
 
 Generics are checked by the compiler, but at run time, the type arguments are gone. This is called **type erasure**. It explains some odd limitations you'll eventually bump into.
 

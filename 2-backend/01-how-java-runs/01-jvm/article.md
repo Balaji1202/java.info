@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Compiler, bytecode and the JVM
+
+This is a deep dive: it builds on [Hello, world!](info:hello-world) and looks closely at what `javac` and `java` do. You can skip this article and the next two, and continue with [Maven basics](info:maven).
 
 In Part 1 you ran programs with a click or `java Main.java`. Now let's see what actually happens between your source code and a running program. Understanding this helps with build tools, performance and error messages.
 

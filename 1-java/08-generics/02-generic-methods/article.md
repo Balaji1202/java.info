@@ -80,8 +80,19 @@ new Statistics<>(List.of(1.5, 2.5)).average();       // 2.0
 new Statistics<>(List.of("a"));                      // compile error
 ```
 
+## Reading wildcards
+
+In library signatures you'll often see a `?` in place of a type argument. It's a **wildcard**, meaning "some type I don't name":
+
+- `List<?>`: a list of some unknown type. You can read its elements as `Object`.
+- `List<? extends Number>`: a list of `Number` or of any subtype, such as `List<Integer>` or `List<Double>`. You can read elements as `Number`.
+- `List<? super Integer>`: a list that can hold `Integer`, such as `List<Integer>`, `List<Number>` or `List<Object>`. You can add `Integer`s to it.
+
+For example, Spring Security's `UserDetails` has `Collection<? extends GrantedAuthority> getAuthorities()`: it returns a collection of some kind of authority, and you can return a `List<SimpleGrantedAuthority>` from it. Reading signatures like this is usually all you need; the deep dive [Wildcards](info:wildcards) explains when and why to write them.
+
 ## Summary
 
 - Generic methods declare their own type parameters before the return type: `static <T> T first(List<T> l)`.
 - Java usually infers the type arguments.
 - `T extends SomeType` restricts `T` so you can use `SomeType`'s methods.
+- A wildcard `?` means "some type": `? extends T` is T or a subtype, `? super T` is T or a supertype.

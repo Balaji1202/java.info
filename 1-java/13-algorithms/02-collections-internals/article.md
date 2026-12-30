@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # How collections work inside
+
+This is a deep dive: it builds on [Algorithmic complexity](info:complexity) and the collections chapter, and shows how `ArrayList`, `HashMap` and friends work inside. You can skip it and continue with [Design principles: SOLID](info:solid).
 
 You can use `ArrayList` and `HashMap` without knowing how they work. But knowing a little about their insides explains their performance, and why some rules (like overriding `hashCode` with `equals`) exist.
 

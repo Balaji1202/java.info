@@ -146,7 +146,7 @@ You've built a complete, tested, deployable service using almost everything in P
 - Replace HTTP Basic with JWTs from an identity provider such as Keycloak ([Authentication with JWT](info:jwt)).
 - Add an OpenAPI description and Swagger UI ([API documentation with OpenAPI](info:openapi)).
 - Fetch page titles automatically when a bookmark is saved, with a timeout and a fallback ([Calling other APIs from Spring](info:rest-client), [Resilience](info:resilience)).
-- Import bookmarks from a CSV upload ([File uploads and downloads](info:file-uploads)).
+- Import bookmarks from a CSV upload (the deep dive [File uploads and downloads](info:file-uploads)).
 - Add metrics and tracing ([Observability and distributed tracing](info:tracing)).
 
 The tasks below suggest a few smaller extensions to practice on.

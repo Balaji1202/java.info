@@ -86,3 +86,6 @@ footer{max-width:1240px;margin:48px auto 0;padding:24px 28px 60px;color:var(--mu
 .intro{max-width:1240px;margin:0 auto;padding:48px 28px 8px}.intro h1{font:800 clamp(40px,7vw,80px)/.95 var(--sans);font-stretch:112%;margin:0 0 16px;letter-spacing:-1.5px}.intro h1 b{color:var(--accent)}.intro p{font-size:19px;color:var(--muted);max-width:640px;margin:0}
 .callout{border-left:4px solid var(--fg);background:var(--note);padding:12px 18px;margin:0 0 1.3em}.callout>:last-child{margin-bottom:0}.callout-title{font-weight:800;margin-bottom:.3em}.callout.warn{border-color:var(--accent);background:var(--warn)}.callout.warn .callout-title{color:var(--accent)}
 .task h3{margin-top:1.4em}.importance{font-size:13px;color:var(--muted);font-weight:600;margin-left:8px}
+img{max-width:100%;height:auto;display:block;margin:1.2em auto}
+.deep{display:inline-block;margin-left:.5em;padding:.05em .5em;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:.68rem;font-weight:600;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}h1 .deep{font-size:.8rem}
+.side .deep{margin-left:.4em}.side .current .deep{border-color:currentColor;color:inherit}

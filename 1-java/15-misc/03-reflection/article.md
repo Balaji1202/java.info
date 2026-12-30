@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Reflection
+
+This is a deep dive: it builds on [annotations](info:annotations) and shows the machinery frameworks use to inspect classes at run time. You'll rarely write reflection yourself. You can skip it and continue with [Immutability](info:immutability).
 
 **Reflection** lets a program examine and use classes, methods and fields at run time, by name, without knowing them when the code was written. It's how frameworks like Spring, Hibernate, JUnit and Jackson work their magic.
 

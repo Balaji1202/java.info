@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Wildcards
+
+This is a deep dive: it builds on [Generics, the basics](info:generics) and [generic methods](info:generic-methods), and explains how to write and read `?` wildcards in detail. You can skip it and continue with [Exceptions: try, catch, finally](info:exceptions).
 
 This article covers a part of generics that confuses almost everyone at first: the `?` wildcard. You'll mostly *read* wildcards in library signatures rather than write them, so the goal is to recognize what they mean.
 

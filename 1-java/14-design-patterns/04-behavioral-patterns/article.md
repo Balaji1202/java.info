@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Behavioral patterns: strategy, observer, template method, chain of responsibility
+
+This is a deep dive: it builds on [SOLID](info:solid), [interfaces](info:interfaces) and [lambdas](info:lambdas). You can skip it and continue with [Nested, inner and anonymous classes](info:nested-classes).
 
 Behavioral patterns are about how objects **share responsibilities and communicate**. Modern Java features like lambdas make several of them much lighter than in older books.
 

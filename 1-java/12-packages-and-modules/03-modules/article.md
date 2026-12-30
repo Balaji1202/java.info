@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # The module system
+
+This is a deep dive: it builds on [packages](info:packages) and [the classpath](info:classpath-jars). Most applications, including Spring Boot ones, never declare modules. You can skip it and continue with [Algorithmic complexity](info:complexity).
 
 Java 9 introduced the **Java Platform Module System** (JPMS). A module is a named group of packages that declares which packages it **exports** to other modules and which modules it **requires**.
 

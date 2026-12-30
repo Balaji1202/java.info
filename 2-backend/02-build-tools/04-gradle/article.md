@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Gradle basics
+
+This is a deep dive: it builds on [Maven basics](info:maven) and [dependencies](info:dependencies). This tutorial uses Maven throughout, so you need Gradle only to read projects that use it. You can skip it and continue with [The Maven and Gradle wrappers](info:wrapper).
 
 **Gradle** is the other major Java build tool. It does the same jobs as Maven (dependencies, compiling, testing, packaging) and uses the same project layout and the same Maven Central repository. The difference is the build file: instead of XML, Gradle uses code, written in Kotlin or Groovy.
 

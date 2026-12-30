@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Reactive programming and WebFlux
+
+This is a deep dive: it builds on [CompletableFuture](info:completable-future), [virtual threads](info:virtual-threads) and [WebSockets and server-sent events](info:websockets-sse). Everything else in this tutorial uses Spring MVC. You can skip it and continue with [Spring Security basics](info:spring-security).
 
 Spring has two web stacks. Everything in this tutorial so far uses **Spring MVC**, where each request is handled by a thread that may block while waiting for the database or another service. The other is **Spring WebFlux**, built on **reactive programming**: nothing blocks, and a small number of threads handle many requests by reacting to events as data arrives.
 

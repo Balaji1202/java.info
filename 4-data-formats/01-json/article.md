@@ -29,7 +29,7 @@ Jackson maps JSON fields to record components or to getters and setters by name.
 
 ## Lists and generic types
 
-Because of [type erasure](info:type-erasure), `List<Book>.class` doesn't exist. Use a `TypeReference`:
+Generic type arguments are checked by the compiler and then thrown away: at run time a `List<Book>` is just a `List`. This is called **type erasure** (the deep dive [Type erasure](info:type-erasure) has the details). So `List<Book>.class` doesn't exist, and Jackson can't learn the element type from the class alone. Use a `TypeReference`, an empty anonymous subclass (the `{ }`) that records the full type where Jackson can read it:
 
 ```java
 List<Book> books = mapper.readValue(jsonArray, new TypeReference<List<Book>>() { });

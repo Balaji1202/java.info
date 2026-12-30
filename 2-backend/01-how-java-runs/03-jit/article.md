@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # JIT compilation and performance
+
+This is a deep dive: it builds on [Compiler, bytecode and the JVM](info:jvm) and explains how the JVM makes code fast while it runs. You can skip it and continue with [Maven basics](info:maven).
 
 Java is sometimes thought of as slow because it runs bytecode instead of native code. In practice, long-running Java programs are very fast, thanks to the **just-in-time (JIT) compiler**.
 

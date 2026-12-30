@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Searching and sorting
+
+This is a deep dive: it builds on [Algorithmic complexity](info:complexity) and [recursion](info:recursion) to implement classic algorithms that the standard library already provides. You can skip it and continue with [Design principles: SOLID](info:solid).
 
 Java's libraries already sort and search very well, and in real code you should use them. But a couple of classic algorithms are worth understanding: they show how good algorithms get their speed, they come up in interviews, and the ideas reappear everywhere.
 

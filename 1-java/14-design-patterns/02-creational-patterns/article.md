@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Creational patterns: factory, builder, singleton
+
+This is a deep dive: it builds on [SOLID](info:solid) and the objects and inheritance chapters. You'll recognize builders and factories from the standard library without it. You can skip it and continue with [Nested, inner and anonymous classes](info:nested-classes).
 
 A **design pattern** is a named, reusable solution to a common design problem. Knowing the names helps you recognize them in libraries and frameworks, and talk about designs with other developers. This article covers patterns about **creating objects**.
 

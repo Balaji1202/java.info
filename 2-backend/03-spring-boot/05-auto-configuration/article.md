@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Auto-configuration explained
+
+This is a deep dive: it builds on [beans and dependency injection](info:beans-di) and [configuration](info:configuration), and shows how Boot decides which beans to create for you. You can skip it and continue with [Logging](info:logging).
 
 Spring Boot seems to do a lot by magic: add a dependency, and suddenly there's a database connection pool, a JSON converter or a security filter. That magic is **auto-configuration**, and it follows simple rules.
 

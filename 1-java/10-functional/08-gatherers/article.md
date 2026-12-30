@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Stream gatherers
+
+This is a deep dive: it builds on [streams](info:streams) and [collectors](info:collectors) to write custom intermediate operations, a feature most code never needs. You can skip it and continue with [Threads](info:threads).
 
 Streams give you `map`, `filter`, `flatMap` and friends, and they cover most jobs. But some everyday tasks don't fit them: "split these orders into batches of 100", "give me a running total", "compute a moving average over the last 3 readings". Each of these needs to look at more than one item at a time, or remember something between items.
 

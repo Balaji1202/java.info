@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # File uploads and downloads
+
+This is a deep dive: it builds on [Controllers and routing](info:controllers) and [Reading and writing files](info:read-write-files). You can skip it and continue with [The life of a request](info:request-lifecycle).
 
 Profile pictures, CSV imports, invoices as PDFs: many APIs move files. This article covers receiving uploads, sending downloads, and where to store the files.
 

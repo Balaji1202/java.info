@@ -72,7 +72,7 @@ public @interface Timed {
 }
 ```
 
-To make it *do* something, code must look for it, using [reflection](info:reflection) or a framework feature such as Spring's aspects.
+To make it *do* something, code must look for it. Frameworks do this with **reflection**: the ability of a running program to inspect its own classes, methods and fields, including their annotations, and to call methods it didn't know about at compile time. That's how Spring finds every method marked `@GetMapping`. You'll rarely write reflection yourself; the deep dive [Reflection](info:reflection) shows how it works.
 
 ## Summary
 

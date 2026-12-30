@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Structural patterns: adapter, decorator, facade, proxy
+
+This is a deep dive: it builds on [SOLID](info:solid) and [interfaces](info:interfaces). You can skip it and continue with [Nested, inner and anonymous classes](info:nested-classes).
 
 Structural patterns are about **combining objects** to get the behavior you need without changing the classes involved.
 

@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Java versions and what changed
+
+This is a deep dive: a history of what each Java version added, useful when you read older code. You can skip it and continue with [Keep learning](info:keep-learning).
 
 Java has evolved a lot, and real projects run on many different versions. Knowing roughly what arrived when helps you read older code and understand error messages like "records are not supported in -source 11".
 

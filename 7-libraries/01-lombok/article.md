@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Lombok
+
+This is a deep dive: it builds on [records](info:records) and [annotations](info:annotations). This tutorial doesn't use Lombok, but you'll meet it in existing code. You can skip it and continue with [Keep learning](info:keep-learning).
 
 Java classes used to need a lot of repetitive code: getters, setters, constructors, `equals`, `hashCode`, `toString`, loggers. **Lombok** is a library that generates it at compile time from annotations. You'll find it in a very large share of existing Spring projects, so you need to be able to read it, even if you choose not to use it.
 

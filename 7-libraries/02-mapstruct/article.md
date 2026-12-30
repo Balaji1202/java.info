@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # MapStruct
+
+This is a deep dive: it builds on [Request and response DTOs](info:dtos). You can skip it and continue with [Keep learning](info:keep-learning).
 
 As an application grows, you write a lot of code that copies fields from entities to DTOs and back. **MapStruct** generates that mapping code at compile time from an interface you declare.
 

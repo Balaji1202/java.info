@@ -2,6 +2,8 @@
 
 Welcome! This tutorial teaches Java from the very beginning. You don't need to know any other programming language. By the end you'll be able to write real programs, and in Part 2 you'll build a web service that stores data in a database, the kind of work Java developers do every day.
 
+Articles marked **Deep dive** are optional: you can skip them and still finish the course.
+
 Let's start with what Java is and why it's worth learning.
 
 ## What is Java?
@@ -38,7 +40,7 @@ Most languages either turn your code into instructions for one specific kind of 
 1. The **compiler** (`javac`) turns your source code into **bytecode**, a compact format that no real processor understands.
 2. The **Java Virtual Machine (JVM)** reads that bytecode and runs it on your actual computer.
 
-Because there's a JVM for Windows, macOS, Linux and many other systems, the same compiled program runs on all of them. We'll look at this closely in [Compiler, bytecode and the JVM](info:jvm).
+Because there's a JVM for Windows, macOS, Linux and many other systems, the same compiled program runs on all of them. If you're curious, the optional deep dive [Compiler, bytecode and the JVM](info:jvm) looks at this closely.
 
 ### Statically typed
 
